@@ -84,13 +84,17 @@ Leave out `--config configs\full_training.yaml` for the 3-epoch smoke test. On a
 Move4AS training takes about 15 minutes. Run the jobs one after another, not in parallel.
 
 ### Google Colab
-`notebooks/Move4AS_Colab.ipynb` retrains all ten models from scratch on a Colab GPU. It needs the preprocessed
-tensors as one zip, built locally after `build_move4as.py`:
+`notebooks/Move4AS_Colab.ipynb` retrains all ten models from scratch on a Colab GPU. Open it in Colab, choose a
+T4 GPU and run all cells: it downloads the preprocessed tensors (`move4as_processed.zip`, about 280 MB) from
+[this Google Drive link](https://drive.google.com/file/d/1eGmKCx1MaMEHGclKbkJ8I3YADWQt18v1/view?usp=sharing)
+by itself, so no upload or sign-in is needed. The zip is derived from Move4AS (CC BY 4.0).
+
+To build the same zip yourself after `build_move4as.py`:
 ```powershell
 .venv\Scripts\python scripts\export_colab_data.py
 ```
-Upload `data/move4as_processed.zip` (about 280 MB) to Google Drive under `MyDrive/Semester_Project/Move4AS/`
-without unzipping it, open the notebook in Colab, choose a T4 GPU and run all cells.
+Then put `data/move4as_processed.zip` in your Google Drive under `MyDrive/Semester_Project/Move4AS/` and set
+`DATA_LINK = ""` in the notebook's settings cell.
 
 ## Conventions
 * Positive class = autistic (Move4AS `P*` participants, label 1). Probabilities are P(autistic).
