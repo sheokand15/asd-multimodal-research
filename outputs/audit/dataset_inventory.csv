@@ -1,0 +1,3 @@
+dataset_hint,path,kind,size_bytes,n_members,uncompressed_bytes,zip_open,n_files
+Move4AS (figshare bundle),E:\ASD Project\Dataset\28296518.zip,archive,5301146158,11.0,5301144180.0,ok,
+Move4AS extracted,E:\ASD Project\Dataset\Move4AS,extracted_dir,10281778114,,,,697.0

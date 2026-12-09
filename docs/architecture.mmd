@@ -1,0 +1,23 @@
+flowchart TD
+    B["Move4AS<br/>14 autistic + 20 non-autistic adults<br/>3D motion capture + EEG"] --> D[Dataset audit<br/>MD5/CRC, structure, labels, QC]
+    D --> E[Participant & label validation<br/>33 people with both signals]
+
+    E --> G[Motion branch<br/>21 rigid bodies, 4-s execution trials, 128 frames]
+    E --> H[EEG branch<br/>14 common channels, 1-45 Hz, 125 Hz]
+
+    G <-.->|"trial-level pairing<br/>cue-sequence fingerprint (147/155 blocks, 2,709 trials)"| H
+
+    G --> K[Motion encoders<br/>kinematic features + LR, CTR-GCN, PoseFormerV2 adapter, skeleton MAE]
+    H --> L[EEG encoders<br/>band power + LR, EEGNet-lite]
+
+    K --> N[Early fusion<br/>feature concat + LR]
+    L --> N
+    K --> O["Intermediate fusion (SEF-Net)<br/>CTR-GCN + EEGNet-lite embeddings, trained jointly"]
+    L --> O
+    K --> P[Late fusion<br/>weighted probability average]
+    L --> P
+
+    N --> T[Participant-level 5-fold CV<br/>StratifiedGroupKFold, same folds for all models]
+    O --> T
+    P --> T
+    T --> U[Metrics, bootstrap CIs, ROC/PR, confusion,<br/>calibration, confound checks, report]
