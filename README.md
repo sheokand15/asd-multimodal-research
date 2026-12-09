@@ -48,7 +48,7 @@ scripts/     download_move4as · prepare_datasets · build_move4as · audit_data
              run_move4as_sensitivity · make_report · make_comparison_figures · export_colab_data
 src/         data/ (Move4AS loading, pairing, preprocessing) · models/ (CTR-GCN, EEGNet-lite, PoseFormerV2 adapter, MAE)
              fusion/ (early, intermediate, late) · training/ (participant-level CV) · evaluation/ (metrics, plots, reports)
-notebooks/   ASD_multimodal_workflow.ipynb (local pipeline) · Move4AS_Colab.ipynb (self-contained Colab version)
+notebooks/   Move4AS_Colab.ipynb (self-contained Colab version: models, training and evaluation)
 docs/        architecture.md · architecture.mmd · workflow.md
 outputs/     audit/ · metrics/ · predictions/ · plots/ · reports/  (smoke test at top level, full training in outputs/full/)
 ```
